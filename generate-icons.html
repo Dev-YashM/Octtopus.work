@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generate Extension Icons</h1>
+  <p>Click the button below to generate placeholder icons for the extension.</p>
+  <button onclick="generateIcons()">Generate Icons</button>
+  <div id="canvases"></div>
+  <p id="status"></p>
+
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const container = document.getElementById('canvases');
+      const status = document.getElementById('status');
+      container.innerHTML = '';
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        canvas.id = `canvas${size}`;
+        container.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        
+        // Draw a simple microphone icon
+        // Background
+        ctx.fillStyle = '#4285f4';
+        ctx.fillRect(0, 0, size, size);
+        
+        // Microphone body
+        ctx.fillStyle = '#ffffff';
+        const micWidth = size * 0.4;
+        const micHeight = size * 0.5;
+        const micX = (size - micWidth) / 2;
+        const micY = size * 0.25;
+        ctx.fillRect(micX, micY, micWidth, micHeight);
+        
+        // Microphone stand
+        ctx.fillRect(size * 0.45, micY + micHeight, size * 0.1, size * 0.2);
+        
+        // Base
+        ctx.fillRect(size * 0.3, micY + micHeight + size * 0.2, size * 0.4, size * 0.05);
+
+        // Download link
+        canvas.toBlob(function(blob) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          a.textContent = `Download icon${size}.png`;
+          a.style.display = 'block';
+          a.style.margin = '5px';
+          container.appendChild(a);
+        });
+      });
+
+      status.textContent = 'Icons generated! Click the download links above.';
+    }
+  </script>
+</body>
+</html>
+

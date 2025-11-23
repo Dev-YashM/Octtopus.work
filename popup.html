@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    .container {
+      text-align: center;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+    .status {
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .status.streaming {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.idle {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      border: 1px solid #dee2e6;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #startBtn {
+      background-color: #28a745;
+      color: white;
+    }
+    #startBtn:hover {
+      background-color: #218838;
+    }
+    #startBtn:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+    #stopBtn {
+      background-color: #dc3545;
+      color: white;
+    }
+    #stopBtn:hover {
+      background-color: #c82333;
+    }
+    #stopBtn:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+    .error {
+      color: #dc3545;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+    .info {
+      font-size: 12px;
+      color: #6c757d;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tab Audio Streamer</h1>
+    <div id="status" class="status idle">Idle</div>
+    <button id="startBtn">Start Streaming</button>
+    <button id="stopBtn" disabled>Stop Streaming</button>
+    <div id="error" class="error"></div>
+    <div class="info">
+      Backend: ws://localhost:8080/audio-stream
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+

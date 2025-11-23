@@ -1,0 +1,21 @@
+{
+  "name": "tab-audio-streamer",
+  "version": "1.0.0",
+  "description": "Chrome extension to stream tab audio to backend with real-time transcription",
+  "scripts": {
+    "server": "node server-example.js"
+  },
+  "keywords": [
+    "chrome-extension",
+    "audio-streaming",
+    "websocket",
+    "transcription",
+    "vosk"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2"
+  }
+}
+
