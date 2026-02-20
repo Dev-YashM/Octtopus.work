@@ -1,99 +1,145 @@
-# Tab Audio Streamer Chrome Extension
+🎧 Tab Audio Streamer – Real-Time Browser Audio Streaming
+🚀 Overview
 
-A Chrome extension that captures and streams audio from the current browser tab to a backend service running on port 8080.
+Tab Audio Streamer is a Chrome extension that captures audio directly from your active browser tab and streams it to a backend server for processing.
 
-## Features
+It enables:
 
-- Capture audio from any browser tab
-- Stream audio in real-time to backend WebSocket server
-- Simple popup interface to start/stop streaming
-- Low-latency audio streaming using WebM/Opus codec
+🎙 Real-time tab audio capture
+📝 Automatic transcription
+📄 AI-generated summaries
+🔗 WebSocket-based backend integration
 
-## Installation
+It works with any platform that runs inside your browser — including:
 
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Enable "Developer mode" (toggle in the top right)
-3. Click "Load unpacked"
-4. Select the folder containing this extension
+YouTube
 
-## Backend Requirements
+Online courses
 
-The extension expects a WebSocket server running on `ws://localhost:8080/audio-stream` that can receive binary audio data.
+Webinars
 
-**⚠️ Important: You only need ONE server running at a time!**
+Google Meet
 
-### Option 1: Python Server with Real-Time Transcription (Recommended)
+Any streaming platform
 
-For **real-time transcription**, use the Python server:
+💡 The Real Idea Behind This
 
-1. **Install Python dependencies:**
-   ```bash
-   pip install vosk websockets
-   ```
+This project was born from a very simple real-life situation.
 
-2. **Install FFmpeg:**
-   - Windows: Download from https://ffmpeg.org/download.html or `choco install ffmpeg`
-   - Mac: `brew install ffmpeg`
-   - Linux: `sudo apt-get install ffmpeg`
+One day, I was lying on my bed listening to a YouTube lecture and didn’t want to get up and manually make notes.
 
-3. **Download Vosk model:**
-   ```powershell
-   # Windows
-   .\install-vosk-model.ps1
-   
-   # Mac/Linux
-   chmod +x install-vosk-model.sh && ./install-vosk-model.sh
-   ```
+So I asked myself:
 
-4. **Run transcription server:**
-   ```bash
-   # Windows - double-click or run:
-   start-transcription.bat
-   
-   # Or manually:
-   python transcription-server.py
-   
-   # Mac/Linux:
-   ./start-transcription.sh
-   ```
+“What if my browser could automatically generate notes for me while I just listen?”
 
-See `SETUP_PYTHON.md` for detailed instructions.
+That small moment of laziness turned into a productivity tool.
 
-### Option 2: Node.js Server (Simple - No Transcription)
+Instead of manually writing notes:
 
-If you just want to save audio **without transcription**:
+The extension captures audio
 
-```bash
-npm run server
-# or
-node server-example.js
-```
+Streams it to a backend
 
-**Note:** Choose either Option 1 (Python with transcription) OR Option 2 (Node.js without transcription), not both!
+Generates transcript
 
-## Usage
+Creates summary
 
-1. Navigate to any tab with audio (e.g., YouTube, music streaming service)
-2. Click the extension icon in the Chrome toolbar
-3. Click "Start Streaming" to begin streaming audio to the backend
-4. Click "Stop Streaming" to stop the stream
+All without interrupting your learning.
 
-## Permissions
+And since it captures browser tab audio —
+it can work with almost any online platform.
 
-- `tabCapture`: Required to capture audio from browser tabs
-- `activeTab`: Required to access the current active tab
-- `storage`: Used for extension state management
+🔐 Privacy & Control
 
-## Technical Details
+This system does not send data to external cloud services by default.
 
-- Uses Chrome's `tabCapture` API to capture audio
-- Encodes audio using MediaRecorder API with WebM/Opus codec
-- Streams audio chunks (100ms intervals) via WebSocket for low latency
-- Automatically handles connection errors and cleanup
+✅ Audio is streamed only to your configured backend
+✅ Can run fully on localhost
+✅ No hidden tracking
+✅ Fully developer-controlled pipeline
 
-## Notes
+⚠️ Privacy depends on the backend server you choose to run.
+If running locally, all processing stays on your machine.
 
-- The extension requires the backend WebSocket server to be running before starting the stream
-- Audio is streamed in binary format (WebM/Opus encoded)
-- The extension will automatically stop streaming if the WebSocket connection is lost
+🧠 Tech Stack
 
+Chrome Extension (Manifest V3)
+Chrome tabCapture API
+MediaRecorder API (WebM/Opus)
+WebSocket Streaming
+Python (Vosk + FFmpeg) – Optional
+Node.js – Optional
+
+⚙️ How It Works
+
+1️⃣ Install and run backend server
+2️⃣ Load the extension in Chrome
+3️⃣ Open any tab playing audio
+4️⃣ Click “Start Streaming”
+5️⃣ Backend processes audio
+6️⃣ Transcript & summary are generated
+
+⚠️ Current Limitation
+
+Since transcription and summarization are processed after streaming:
+
+⏳ It may take a few minutes to generate the final transcript and summary depending on:
+
+Length of audio
+
+System performance
+
+Model size
+
+However:
+
+✅ The output quality is accurate
+✅ It performs the task reliably
+✅ Works consistently across platforms
+
+Future improvements may include:
+
+Faster processing pipeline
+
+Incremental live summarization
+
+Model optimization
+
+🤝 Contributing
+
+This project is open source and open for improvements.
+
+You can:
+
+Improve streaming efficiency
+
+Reduce processing latency
+
+Optimize transcription models
+
+Improve UI/UX
+
+Add multi-language support
+
+Pull requests are welcome 🚀
+
+📬 Contact
+
+👨‍💻 Yash Maske
+
+LinkedIn: https://www.linkedin.com/in/yash-maske
+
+Email: grindwithyash@gmail.com
+
+⭐ Why Open Source?
+
+Sometimes the best ideas come from small everyday problems.
+
+Instead of keeping it private, this project is made:
+
+Free
+Open
+Customizable
+Community-driven
+
+Because productivity tools should empower everyone.
